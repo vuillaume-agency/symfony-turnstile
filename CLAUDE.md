@@ -85,7 +85,14 @@ vuillaume_agency_turnstile:
 
 The functional tests (`tests/Functional/`) boot a minimal kernel with a `form_login` firewall, a
 custom login-form authenticator and an `http_basic` firewall; the CI runs them on every declared
-Symfony minor (7.4, 8.0, 8.1).
+Symfony minor (7.4, 8.0, 8.1, 8.2).
+
+End-of-life minors (`SYMFONY_EOL` in `ci.yml`, currently 8.0) stay in the matrix as long as
+`composer.json` declares them: real projects still run the bundle on them. They get no security
+release, so once an advisory covers the whole branch Composer refuses to install it. Those jobs
+install with `--no-blocking` and skip the vulnerability check; the maintained minors keep both. Never
+drop a declared minor from the matrix to make the CI pass: drop it from `composer.json` first, as a
+deliberate release decision.
 
 ## Error Messages
 
