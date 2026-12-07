@@ -38,6 +38,11 @@ jobs:
       # refuses to install it. Those jobs install it anyway and skip the vulnerability check, which
       # can only report Symfony's own unpatched releases; the maintained minors keep both gates.
       SYMFONY_EOL: ${{ contains(fromJSON('["8.0"]'), matrix.symfony-version) }}
+      # Zero deprecations, Symfony's own included. An end-of-life minor never gets the fixes for a newer
+      # PHP (Symfony 8.0 on PHP 8.6 triggers spl_object_hash() deprecations internally): there, only
+      # Symfony-internal (indirect) deprecations are tolerated; any triggered by or through the bundle
+      # still fails.
+      SYMFONY_DEPRECATIONS_HELPER: ${{ contains(fromJSON('["8.0"]'), matrix.symfony-version) && 'max[self]=0&max[direct]=0' || 'max[total]=0' }}
 
     steps:
     - uses: actions/checkout@v4
